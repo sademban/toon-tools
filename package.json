@@ -1,0 +1,109 @@
+{
+  "name": "toon-tools",
+  "displayName": "TOON Tools",
+  "description": "TOON language support and JSON conversion commands for VS Code.",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.120.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "keywords": [
+    "toon",
+    "json",
+    "formatter",
+    "converter",
+    "syntax"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sademban/toon-tools.git"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:toon",
+    "onLanguage:json",
+    "onCommand:toon-tools.convertJsonToToon",
+    "onCommand:toon-tools.convertToonToJson"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "toon",
+        "aliases": [
+          "TOON",
+          "toon"
+        ],
+        "extensions": [
+          ".toon"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "toon",
+        "scopeName": "source.toon",
+        "path": "./syntaxes/toon.tmLanguage.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "toon-tools.convertJsonToToon",
+        "title": "TOON: Convert JSON to TOON"
+      },
+      {
+        "command": "toon-tools.convertToonToJson",
+        "title": "TOON: Convert TOON to JSON"
+      }
+    ],
+    "configuration": {
+      "title": "TOON Tools",
+      "properties": {
+        "toonTools.autoConvertOnSave": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "markdownDescription": "Automatically create or update a sibling `.json` or `.toon` file when saving JSON or TOON documents."
+        },
+        "toonTools.autoConvertDirection": {
+          "type": "string",
+          "enum": [
+            "both",
+            "jsonToToon",
+            "toonToJson"
+          ],
+          "enumDescriptions": [
+            "Convert JSON files to TOON and TOON files to JSON.",
+            "Only convert JSON files to TOON.",
+            "Only convert TOON files to JSON."
+          ],
+          "default": "both",
+          "scope": "resource",
+          "markdownDescription": "Controls which direction TOON Tools auto-converts on save."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "compile": "npm run check-types && node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "vscode:prepublish": "npm run compile",
+    "vsix": "vsce package"
+  },
+  "dependencies": {
+    "@toon-format/toon": "^2.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.3",
+    "@types/vscode": "^1.120.0",
+    "@vscode/vsce": "^3.9.2",
+    "esbuild": "^0.28.1",
+    "typescript": "^6.0.3"
+  }
+}

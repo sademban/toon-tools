@@ -1,0 +1,55 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "TOON",
+  "scopeName": "source.toon",
+  "patterns": [
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#headers"
+    },
+    {
+      "include": "#keys"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "strings": {
+      "name": "string.quoted.double.toon",
+      "match": "\"(?:\\\\.|[^\"\\\\])*\""
+    },
+    "numbers": {
+      "name": "constant.numeric.toon",
+      "match": "-?\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?\\b"
+    },
+    "constants": {
+      "name": "constant.language.toon",
+      "match": "\\b(?:true|false|null)\\b"
+    },
+    "headers": {
+      "patterns": [
+        {
+          "name": "entity.name.section.toon",
+          "match": "^\\s*[A-Za-z_$][\\w$-]*(?:\\[\\d+\\])?(?:\\{[^}]*\\})?:"
+        }
+      ]
+    },
+    "keys": {
+      "name": "variable.other.key.toon",
+      "match": "^\\s*[A-Za-z_$][\\w$-]*(?=\\s*:)"
+    },
+    "punctuation": {
+      "name": "punctuation.separator.toon",
+      "match": "[\\[\\]\\{\\}:,]"
+    }
+  }
+}
