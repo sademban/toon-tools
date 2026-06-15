@@ -25,6 +25,8 @@ TOON Tools contributes settings under `TOON Tools` in VS Code Settings.
 | --- | --- | --- |
 | `toonTools.autoConvertOnSave` | `false` | Create or update a sibling `.json` or `.toon` file when saving. |
 | `toonTools.autoConvertDirection` | `both` | Choose `both`, `jsonToToon`, or `toonToJson`. |
+| `toonTools.autoConvertOverwriteExisting` | `false` | Ask before overwriting an existing sibling file. |
+| `toonTools.autoConvertMaxFileSizeKb` | `1024` | Skip auto-convert for documents larger than this size. |
 
 ## Example
 
